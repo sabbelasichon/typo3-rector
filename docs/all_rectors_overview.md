@@ -1,4 +1,4 @@
-# 265 Rules Overview
+# 266 Rules Overview
 
 <br>
 
@@ -10,7 +10,7 @@
 
 - [TYPO310](#typo310) (38)
 
-- [TYPO311](#typo311) (36)
+- [TYPO311](#typo311) (37)
 
 - [TYPO312](#typo312) (60)
 
@@ -1344,6 +1344,19 @@ Remove deprecated params of the `ContentObjectRenderer->getATagParams()` method
  $cObjRenderer = GeneralUtility::makeInstance(\TYPO3\CMS\Frontend\ContentObject\ContentObjectRenderer::class);
 -$bar = $cObjRenderer->getATagParams([], false);
 +$bar = $cObjRenderer->getATagParams([]);
+```
+
+<br>
+
+### HandlePublicFALUrlsWithRelativePathRector
+
+Migrate public FAL urls with relative paths
+
+- class: [`Ssch\TYPO3Rector\TYPO311\v3\HandlePublicFALUrlsWithRelativePathRector`](../rules/TYPO311/v3/HandlePublicFALUrlsWithRelativePathRector.php)
+
+```diff
+-$foo = $file->getPublicUrl(true);
++$foo = $file->getPublicUrl();
 ```
 
 <br>
