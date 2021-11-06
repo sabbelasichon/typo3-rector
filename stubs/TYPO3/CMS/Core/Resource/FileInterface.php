@@ -9,6 +9,7 @@ if (interface_exists('TYPO3\CMS\Core\Resource\FileInterface')) {
 interface FileInterface extends ResourceInterface
 {
     public function hasProperty(string $key): bool;
+
     public function getProperty(string $key): mixed;
 
     public function getSize();
@@ -37,6 +38,7 @@ interface FileInterface extends ResourceInterface
 
     public function toArray();
 
-    public function getPublicUrl();
+    public function getPublicUrl($relativeToCurrentScript = false);
+
     public function setContents($contents);
 }
