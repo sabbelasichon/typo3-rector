@@ -1,4 +1,4 @@
-# 266 Rules Overview
+# 268 Rules Overview
 
 <br>
 
@@ -16,7 +16,7 @@
 
 - [TYPO313](#typo313) (49)
 
-- [TYPO314](#typo314) (60)
+- [TYPO314](#typo314) (62)
 
 - [TypeDeclaration](#typedeclaration) (3)
 
@@ -5850,6 +5850,57 @@ Remove TCA control option searchFields
          ],
      ],
  ];
+```
+
+<br>
+
+### RemoveTcaDescriptionFieldInformationRector
+
+Remove TCA fieldInformation node tcaDescription
+
+- class: [`Ssch\TYPO3Rector\TYPO314\v2\RemoveTcaDescriptionFieldInformationRector`](../rules/TYPO314/v2/RemoveTcaDescriptionFieldInformationRector.php)
+
+```diff
+ return [
+     'columns' => [
+         'my_field' => [
+             'label' => 'My field',
+             'description' => 'Help text for this field',
+             'config' => [
+                 'type' => 'input',
+-                'fieldInformation' => [
+-                    'tcaDescription' => [
+-                        'renderType' => 'tcaDescription',
+-                    ],
+-                ],
+             ],
+         ],
+     ],
+ ];
+```
+
+<br>
+
+### RemoveTcaDescriptionFromDefaultFieldInformationRector
+
+Remove tcaDescription from `$defaultFieldInformation` of FormEngine nodes
+
+- class: [`Ssch\TYPO3Rector\TYPO314\v2\RemoveTcaDescriptionFromDefaultFieldInformationRector`](../rules/TYPO314/v2/RemoveTcaDescriptionFromDefaultFieldInformationRector.php)
+
+```diff
+ use TYPO3\CMS\Backend\Form\Element\AbstractFormElement;
+
+ class MyCustomElement extends AbstractFormElement
+ {
+     protected $defaultFieldInformation = [
+-        'tcaDescription' => [
+-            'renderType' => 'tcaDescription',
+-        ],
+         'myCustomInfo' => [
+             'renderType' => 'myCustomInfo',
+         ],
+     ];
+ }
 ```
 
 <br>
