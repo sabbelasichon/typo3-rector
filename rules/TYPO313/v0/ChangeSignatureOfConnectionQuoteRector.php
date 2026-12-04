@@ -81,16 +81,16 @@ CODE_SAMPLE
 
     private function shouldSkip(MethodCall $node): bool
     {
-        if (! $this->nodeTypeResolver->isMethodStaticCallOrClassMethodObjectType(
+        if (! $this->isName($node->name, 'quote')) {
+            return true;
+        }
+
+        return ! $this->nodeTypeResolver->isMethodStaticCallOrClassMethodObjectType(
             $node,
             new ObjectType('Doctrine\DBAL\Connection')
         ) && ! $this->nodeTypeResolver->isMethodStaticCallOrClassMethodObjectType(
             $node,
             new ObjectType('TYPO3\CMS\Core\Database\Query\QueryBuilder')
-        )) {
-            return true;
-        }
-
-        return ! $this->isName($node->name, 'quote');
+        );
     }
 }

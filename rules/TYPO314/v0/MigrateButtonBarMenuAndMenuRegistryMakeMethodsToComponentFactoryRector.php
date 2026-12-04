@@ -154,18 +154,20 @@ CODE_SAMPLE
             }
 
             foreach (self::CLASS_TO_METHOD_MAP as $className => $methodMap) {
-                if (! $this->isObjectType($stmt->var, new ObjectType($className))) {
-                    continue;
-                }
-
                 foreach ($methodMap as $oldMethod => $newMethod) {
-                    if ($this->isName($stmt->name, $oldMethod)) {
-                        // Replace $var->make*() with $this->componentFactory->create*()
-                        $stmt->var = $this->nodeFactory->createPropertyFetch('this', self::COMPONENT_FACTORY_PROPERTY);
-                        $stmt->name = new Identifier($newMethod);
-                        $hasChanged = true;
-                        return $stmt;
+                    if (! $this->isName($stmt->name, $oldMethod)) {
+                        continue;
                     }
+
+                    if (! $this->isObjectType($stmt->var, new ObjectType($className))) {
+                        continue;
+                    }
+
+                    // Replace $var->make*() with $this->componentFactory->create*()
+                    $stmt->var = $this->nodeFactory->createPropertyFetch('this', self::COMPONENT_FACTORY_PROPERTY);
+                    $stmt->name = new Identifier($newMethod);
+                    $hasChanged = true;
+                    return $stmt;
                 }
             }
 
