@@ -28,7 +28,7 @@ use Ssch\TYPO3Rector\Contract\NoChangelogRequiredInterface;
 use Webmozart\Assert\Assert;
 
 /**
- * @see \Rector\CodeQuality\General\RemoveTypo3VersionChecksRector\RemoveTypo3VersionChecksRectorTest
+ * @see \Ssch\TYPO3Rector\Tests\Rector\CodeQuality\General\RemoveTypo3VersionChecksRector\RemoveTypo3VersionChecksRectorTest
  */
 final class RemoveTypo3VersionChecksRector extends AbstractRector implements NoChangelogRequiredInterface, DocumentedRuleInterface, ConfigurableRectorInterface
 {
