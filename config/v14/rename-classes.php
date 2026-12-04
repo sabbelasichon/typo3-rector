@@ -10,6 +10,7 @@ return static function (RectorConfig $rectorConfig): void {
         ->ruleWithConfiguration(RenameClassRector::class, [
             'TYPO3\CMS\Backend\Backend\ToolbarItems\ShortcutToolbarItem' => 'TYPO3\CMS\Backend\Backend\ToolbarItems\BookmarkToolbarItem',
             'TYPO3\CMS\Backend\Controller\ShortcutController' => 'TYPO3\CMS\Backend\Controller\BookmarkController',
+            'TYPO3\CMS\Core\Service\FlexFormService' => 'TYPO3\CMS\Core\Configuration\FlexForm\FlexFormTools',
             'TYPO3\CMS\Install\Attribute\UpgradeWizard' => 'TYPO3\CMS\Core\Attribute\UpgradeWizard',
             'TYPO3\CMS\Install\Command\LanguagePackCommand' => 'TYPO3\CMS\Core\Command\UpdateLanguagePackCommand',
             'TYPO3\CMS\Install\Service\Event\ModifyLanguagePackRemoteBaseUrlEvent' => 'TYPO3\CMS\Core\Localization\Event\ModifyLanguagePackRemoteBaseUrlEvent',
