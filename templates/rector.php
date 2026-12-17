@@ -11,6 +11,10 @@ return static function (RectorConfig $rectorConfig): void {
         Typo3LevelSetList::UP_TO_TYPO3_14,
     ]);
 
+    $rectorConfig->skip([
+        \Ssch\TYPO3Rector\Notifications\Christmas2026::class,
+    ]);
+
     // Define your target version which you want to support
     $rectorConfig->phpVersion(PhpVersion::PHP_81);
 };
