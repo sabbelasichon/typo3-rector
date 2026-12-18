@@ -4,14 +4,15 @@ declare(strict_types=1);
 
 use Rector\Config\RectorConfig;
 use Rector\ValueObject\PhpVersion;
-use Ssch\TYPO3Rector\Set\Typo3SetList;
+use Ssch\TYPO3Rector\Set\Typo3LevelSetList;
 
 return static function (RectorConfig $rectorConfig): void {
     $rectorConfig->sets([
-        Typo3SetList::TYPO3_10,
-        Typo3SetList::TYPO3_11,
-        Typo3SetList::TYPO3_12,
-        Typo3SetList::TYPO3_13,
+        Typo3LevelSetList::UP_TO_TYPO3_13,
+    ]);
+
+    $rectorConfig->skip([
+        \Ssch\TYPO3Rector\Notifications\Christmas2026::class,
     ]);
 
     // Define your target version which you want to support
