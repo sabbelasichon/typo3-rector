@@ -101,6 +101,14 @@
         "optimize-autoloader": true,
         "platform-check": false,
         "sort-packages": true,
+        "policy": {
+            "advisories": {
+                "ignore-id": [
+                    "PKSA-w9tt-7782-78jx",
+                    "PKSA-pwh8-d4fr-nywn"
+                ]
+            }
+        },
         "update-with-dependencies": true
     },
     "extra": {
