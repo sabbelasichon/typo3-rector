@@ -3,6 +3,8 @@
 declare(strict_types=1);
 
 use Rector\Config\RectorConfig;
+use Rector\Renaming\Rector\MethodCall\RenameMethodRector;
+use Rector\Renaming\ValueObject\MethodCallRename;
 use Rector\Renaming\ValueObject\RenameClassAndConstFetch;
 use Ssch\TYPO3Rector\General\Renaming\ConstantsToBackedEnumRector;
 use Ssch\TYPO3Rector\General\Renaming\ConstantsToBackedEnumValueRector;
@@ -130,6 +132,9 @@ return static function (RectorConfig $rectorConfig): void {
     ]);
     $rectorConfig->ruleWithConfiguration(RenameAttributeRector::class, [
         new RenameAttribute('TYPO3\CMS\Backend\Attribute\Controller', 'TYPO3\CMS\Backend\Attribute\AsController'),
+    ]);
+    $rectorConfig->ruleWithConfiguration(RenameMethodRector::class, [
+        new MethodCallRename('TYPO3\CMS\Core\Domain\Repository\PageRepository', 'enableFields', 'getDefaultConstraints')
     ]);
     $rectorConfig->rule(EventListenerConfigurationToAttributeRector::class);
     $rectorConfig->rule(AddMethodGetAllPageNumbersToPaginationInterfaceRector::class);
