@@ -9,6 +9,10 @@ if (class_exists('TYPO3\CMS\Frontend\Page\PageRepository')) {
     return;
 }
 
+/**
+ * This class is moved to EXT:core since https://review.typo3.org/c/Packages/TYPO3.CMS/+/61166 (TYPO3 10.0)
+ * @see \TYPO3\CMS\Core\Domain\Repository\PageRepository
+ */
 class PageRepository
 {
     /**
