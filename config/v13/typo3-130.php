@@ -134,7 +134,7 @@ return static function (RectorConfig $rectorConfig): void {
         new RenameAttribute('TYPO3\CMS\Backend\Attribute\Controller', 'TYPO3\CMS\Backend\Attribute\AsController'),
     ]);
     $rectorConfig->ruleWithConfiguration(RenameMethodRector::class, [
-        new MethodCallRename('TYPO3\CMS\Core\Domain\Repository\PageRepository', 'enableFields', 'getDefaultConstraints')
+        new MethodCallRename('TYPO3\CMS\Core\Domain\Repository\PageRepository', 'enableFields', 'getDefaultConstraints'),
     ]);
     $rectorConfig->rule(EventListenerConfigurationToAttributeRector::class);
     $rectorConfig->rule(AddMethodGetAllPageNumbersToPaginationInterfaceRector::class);
