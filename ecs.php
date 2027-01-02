@@ -14,10 +14,9 @@ use Symplify\CodingStandard\Fixer\ArrayNotation\ArrayOpenerAndCloserNewlineFixer
 use Symplify\CodingStandard\Fixer\ArrayNotation\StandaloneLineInMultilineArrayFixer;
 use Symplify\CodingStandard\Fixer\LineLength\LineLengthFixer;
 use Symplify\EasyCodingStandard\Config\ECSConfig;
-use Symplify\EasyCodingStandard\ValueObject\Set\SetList;
 
-return static function (ECSConfig $ecsConfig): void {
-    $ecsConfig->paths([
+return ECSConfig::configure()
+    ->withPaths([
         __DIR__ . '/src',
         __DIR__ . '/tests',
         __DIR__ . '/rules',
@@ -26,9 +25,8 @@ return static function (ECSConfig $ecsConfig): void {
         __DIR__ . '/bin',
         __DIR__ . '/config',
         __DIR__ . '/utils',
-    ]);
-
-    $ecsConfig->skip([
+    ])
+    ->withSkip([
         // on php 8.1, it adds space on &$variable
         __DIR__ . '/utils/generator/templates/rules',
         __DIR__ . '/tests/Rector/v12/v0/MigrateBackendModuleRegistrationRector/Assertions',
@@ -43,27 +41,23 @@ return static function (ECSConfig $ecsConfig): void {
             __DIR__ . '/rules/TYPO312/v0/MigrateBackendModuleRegistrationRector.php',
         ],
         GeneralPhpdocAnnotationRemoveFixer::class => [__DIR__ . '/rules/TYPO311/v4/RegisterIconToIconFileRector.php'],
-    ]);
-
-    $ecsConfig->sets([SetList::PSR_12, SetList::SYMPLIFY, SetList::COMMON, SetList::CLEAN_CODE]);
-
-    $ecsConfig->ruleWithConfiguration(GeneralPhpdocAnnotationRemoveFixer::class, [
+    ])
+    ->withPreparedSets(psr12: true, common: true, cleanCode: true)
+    ->withConfiguredRule(GeneralPhpdocAnnotationRemoveFixer::class, [
         'annotations' => ['throws', 'author', 'package', 'group'],
-    ]);
-
-    $ecsConfig->ruleWithConfiguration(NoSuperfluousPhpdocTagsFixer::class, [
+    ])
+    ->withConfiguredRule(NoSuperfluousPhpdocTagsFixer::class, [
         'allow_mixed' => true,
-    ]);
-
-    $ecsConfig->ruleWithConfiguration(LineLengthFixer::class, [
+    ])
+    ->withConfiguredRule(LineLengthFixer::class, [
         'line_length' => 120,
+    ])
+    ->withRules([
+        NoUnusedImportsFixer::class,
+        ArraySyntaxFixer::class,
+        StandaloneLineInMultilineArrayFixer::class,
+        ArrayOpenerAndCloserNewlineFixer::class,
+        DeclareStrictTypesFixer::class,
+        YodaStyleFixer::class,
+        OperatorLinebreakFixer::class,
     ]);
-
-    $ecsConfig->rule(NoUnusedImportsFixer::class);
-    $ecsConfig->rule(ArraySyntaxFixer::class);
-    $ecsConfig->rule(StandaloneLineInMultilineArrayFixer::class);
-    $ecsConfig->rule(ArrayOpenerAndCloserNewlineFixer::class);
-    $ecsConfig->rule(DeclareStrictTypesFixer::class);
-    $ecsConfig->rule(YodaStyleFixer::class);
-    $ecsConfig->rule(OperatorLinebreakFixer::class);
-};

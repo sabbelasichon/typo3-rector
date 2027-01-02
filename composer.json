@@ -60,7 +60,7 @@
         "symfony/config": "^5.0 || ^6.0 || ^7.0",
         "symfony/dependency-injection": "^5.4.36 || ^6.4.2 || ^7.0.2",
         "symfony/http-kernel": "^5.4.37 || ^6.4.2 || ^7.0.2",
-        "symplify/easy-coding-standard": "^12.1.14"
+        "symplify/easy-coding-standard": "^13.4"
     },
     "suggest": {
         "ext-pdo": "*",
